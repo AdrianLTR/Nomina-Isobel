@@ -1,0 +1,383 @@
+﻿<!DOCTYPE html>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#3b82f6",
+                    "primary-dark": "#2563eb",
+                    "background-light": "#f3f4f6",
+                    "background-dark": "#111827",
+                    "surface-light": "#ffffff",
+                    "surface-dark": "#1f2937",
+                    "border-light": "#e5e7eb",
+                    "border-dark": "#374151",
+                    "text-light": "#1f2937",
+                    "text-dark": "#f9fafb",
+                    "text-muted-light": "#6b7280",
+                    "text-muted-dark": "#9ca3af",
+                },
+                fontFamily: {
+                    display: ["Inter", "sans-serif"],
+                },
+            },
+        },
+    };
+</script>
+
+<style>
+    .windows-container {
+        width: 150%;
+        overflow-x: auto;
+    }
+
+    body {
+        transition: opacity 0.5s ease-in-out;
+    }
+
+    body.hidden {
+        visibility: hidden;
+        opacity: 0
+    }
+</style>
+
+<script>
+    const Fileversion = '2026';
+
+    // Define los estilos y scripts específicos que deseas cargar
+
+
+    window.appScripts = [
+        `Controladores/${Fileversion}/SGE.js`,
+        `Controladores/${Fileversion}/Dashboard.js`,
+        `Controladores/${Fileversion}/Nomina.js`
+
+    ];
+</script>
+
+<html lang="en" ng-app="Millenium">
+
+
+<head>
+
+    <meta name="author" content="Ing. Andres Lorenzo">
+
+
+    <meta http-equiv="cache-control" content="max-age=100000" />
+    <meta http-equiv="cache-control" content="no-cache" />
+    <meta http-equiv="expires" content="0" />
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
+    <meta http-equiv="pragma" content="no-cache" />
+
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=10; IE=9; IE=8; IE=7; IE=EDGE" ;chrome=1 />
+
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <title>Millenium SGN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Modern Theme Overrides -->
+    <link rel="stylesheet" href="css/modern-theme.css">
+
+    <link rel="shortcut icon" href="plantilla/GraficosComunes/MILLENIUM 40x40.png" />
+
+    <!-- Tell the browser to be responsive to screen width -->
+    <script src="config.txt?version=<?= time()"></script>
+    <script src="/plantilla/Millenium/Recursos.js?version=<?= time() ?"></script>
+
+</head>
+
+<body class="hold-transition skin-blue-light sidebar-mini wysihtml5-supported fixed xxsidebar-collapse  Millenium"
+    ng-controller="MenuController" ng-class="Server.ColorSet">
+    <div class="wrapper">
+        <header class="main-header barra-principal">
+            <!-- Logo -->
+            <a class="logo barra-principal">
+                <!-- mini logo for sidebar mini 50x50 pixels -->
+                <span class="logo-mini">
+                    <img src="plantilla/GraficosComunes/MILLENIUM 40x40.png" alt="Millenium">
+
+                </span>
+                <!-- logo for regular state and mobile devices -->
+                <span class="logo-lg">
+                    <b>
+                        LS Nomina
+                    </b>
+                </span>
+            </a>
+            <!-- Header Navbar: style can be found in header.less -->
+            <nav class="navbar navbar-static-top barra-principal">
+
+
+                <!-- Sidebar toggle button-->
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button"
+                    ng-show="!Server.Authentication.ShowAutoGestion">
+                    <span class="sr-only">Toggle navigation</span>
+                </a>
+
+                <div class="navbar-custom-menu barra-principal" ng-show="Server.Authentication.Logueado">
+
+                    <ul class="nav navbar-nav">
+
+                        <li class="dropdown user user-menu" ng-show="!Server.Authentication.ShowAutoGestion">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img src="/fotos/{{Server.Authentication.UserImage}}" class="user-image"
+                                    alt="User Image">
+                                <span class="hidden-xs"> {{Server.Authentication.Nombre}}</span>
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <!-- User image -->
+                                <li class="user-header">
+                                    <img src="/fotos/{{Server.Authentication.UserImage}}" class="img-circle"
+                                        alt="User Image">
+                                    <p>
+                                        {{Server.Authentication.Nombre}}
+                                        <small>Ultimo Acceso: {{Server.LastLogin}}</small>
+                                    </p>
+                                </li>
+                                <!-- Menu Footer-->
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                        <a href="#Perfil" class="btn btn-default btn-flat">Perfil</a>
+                                    </div>
+                                    <div class="pull-right" ng-click="Server.Authentication.Logout()">
+                                        <a href="#" class="btn btn-default btn-flat">Cerrar Sesion</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Control Sidebar Toggle Button -->
+                        <li title="Mostrar los {{Server.ThisApp.EmpleadosSeleccionados.length}} empleados filtrados"
+                            ng-show="!Server.Authentication.ShowAutoGestion">
+                            <a href="#" data-toggle="control-sidebar">
+                                <i class="fa fa-users"></i>
+                                <span
+                                    class="label label-warning">{{Server.ThisApp.EmpleadosSeleccionados.length}}</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" ng-click="Server.Authentication.Logout(true)" title="Cerrar Sesión">
+                                <i class="fa fa-sign-out"></i>
+                                <span class="hidden-xs">Salir</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </nav>
+        </header>
+        <!-- Left side column. contains the logo and sidebar -->
+        <div ng-show="!Server.Authentication.ShowAutoGestion">
+
+
+            <aside class="main-sidebar" ng-show="Server.Authentication.Logueado">
+                <!-- sidebar: style can be found in sidebar.less -->
+                <section class="sidebar">
+                    <!-- Sidebar user panel -->
+                    <ul class="sidebar-menu" data-widget="tree">
+                        <!-- Dashboard -->
+                        <li>
+                            <a href="#dashboard">
+                                <i class="fa fa-dashboard" style="color:deepskyblue"></i> <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <!-- Recursos Humanos -->
+                        <li class="treeview" ng-show="Server.MenuPermiso('MN.RH')">
+                            <a href="#">
+                                <i class="fa fa-users" style="color:indigo"></i> <span>Recursos Humanos</span>
+                                <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
+                            </a>
+
+                            <ul class="treeview-menu">
+                                <!-- RH / Maestros -->
+                                <li class="treeview" ng-show="Server.MenuPermiso('MN.RH.Maestros')">
+                                    <a>
+                                        <i class="fa fa-gear" style="color:orangered"></i>Maestros
+                                        <span class="pull-right-container"><i
+                                                class="fa fa-angle-left pull-right"></i></span>
+                                    </a>
+                                    <ul class="treeview-menu">
+                                        <li ng-show="Server.MenuPermiso('MN.RH.Maestros.Empleados')">
+                                            <a href="#Registro.Empleados"><i class="fa fa-address-card"
+                                                    style="color:orangered"></i>Registro de Empleados</a>
+                                        </li>
+
+                                    </ul>
+                                </li>
+
+                                <!-- RH / Acciones -->
+
+
+                            </ul>
+                        </li>
+
+
+
+                    </ul>
+
+                    <!-- sidebar menu: : style can be found in sidebar.less -->
+
+                </section>
+                <!-- /.sidebar -->
+            </aside>
+        </div>
+        <!-- Content Wrapper. Contains page content -->
+        <div class="content-wrapper MyBg-Gris navbar-bottom" ng-switch="Server.Authentication.Logueado">
+            <!-- Content Header (Page header) -->
+            <section ng-switch-when="true">
+
+                <div ng-view class="col-12 MyBg-Gris container-fluid"
+                    ng-show="Server.Authentication.CambioPasswordRequerido === false">
+
+
+                </div>
+                <div ng-controller="Cambio.Password" ng-show="Server.Authentication.CambioPasswordRequerido === true"
+                    ng-include="CambioHtml">
+
+
+                </div>
+
+            </section>
+            <!-- Main content -->
+            <section class="content" ng-switch-when="false">
+                <div class="container" ng-show="false">
+
+                    <!-----  <img src="plantilla/GraficosComunes/Pinguino.gif" class="img-circle" width="54" height="76"> --->
+                </div>
+
+                <loggin ng-include="LoginHtml">
+
+                </loggin>
+
+            </section>
+            <!-- /.content -->
+        </div>
+        <!-- /.content-wrapper -->
+
+
+        <footer class="main-footer footer navbar-fixed-bottom no-padding">
+            <div class="col-m-12 navbar navbar-bottom">
+
+                <div class="pull-left ">
+                    <!--<img src="plantilla/GraficosComunes/logo_cliente.png" alt="User Image"  >-->
+
+                    <logo></logo>
+
+                </div>
+
+                <div class="pull-right" style="padding-right:60px ">
+                    <img src="plantilla/GraficosComunes/MILLENIUM 40x40.png" alt="Millenium">
+                    Millenium Version 2025 Noviembre 17
+
+
+                </div>
+
+            </div>
+
+
+        </footer>
+        <!-- Control Sidebar -->
+
+
+    </div>
+
+    <MenuEmpleados>
+
+        <!-- Control Sidebar -->
+        <aside id="aside" class="control-sidebar control-sidebar-light col-m-12 " ng-controller="Empleados.Listas">
+            <!-- Create the tabs -->
+            <div class="slide-animate" ng-include="SideHtml"></div>
+
+
+        </aside>
+    </MenuEmpleados>
+    <script>
+        $(document).ajaxStart(function () { Pace.restart(); });
+        $.widget.bridge('uibutton', $.ui.button);
+
+        $(function () {
+
+
+
+
+            //Initialize Select2 Elements
+            $('.select2').select2()
+
+            //Datemask dd/mm/yyyy
+            $('#datemask').inputmask('dd/mm/yyyy', { 'placeholder': 'dd/mm/yyyy' })
+            //Datemask2 mm/dd/yyyy
+            $('#datemask2').inputmask('mm/dd/yyyy', { 'placeholder': 'mm/dd/yyyy' })
+            //Money Euro
+            $('[data-mask]').inputmask()
+
+            //Date range picker
+            $('#reservation').daterangepicker()
+            //Date range picker with time picker
+            $('#reservationtime').daterangepicker({ timePicker: true, timePickerIncrement: 30, format: 'MM/DD/YYYY h:mm A' })
+            //Date range as a button
+            $('#daterange-btn').daterangepicker(
+                {
+                    ranges: {
+                        'Today': [moment(), moment()],
+                        'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                        'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                        'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                        'This Month': [moment().startOf('month'), moment().endOf('month')],
+                        'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                    },
+                    startDate: moment().subtract(29, 'days'),
+                    endDate: moment()
+                },
+                function (start, end) {
+                    $('#daterange-btn span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'))
+                }
+            )
+
+            //Date picker
+            $('#datepicker').datepicker({
+                autoclose: true
+            })
+
+            //iCheck for checkbox and radio inputs
+            $('input[type="checkbox"].minimal, input[type="radio"].minimal').iCheck({
+                checkboxClass: 'icheckbox_minimal-blue',
+                radioClass: 'iradio_minimal-blue'
+            })
+            //Red color scheme for iCheck
+            $('input[type="checkbox"].minimal-red, input[type="radio"].minimal-red').iCheck({
+                checkboxClass: 'icheckbox_minimal-red',
+                radioClass: 'iradio_minimal-red'
+            })
+            //Flat red color scheme for iCheck
+            $('input[type="checkbox"].flat-red, input[type="radio"].flat-red').iCheck({
+                checkboxClass: 'icheckbox_flat-green',
+                radioClass: 'iradio_flat-green'
+            })
+
+            //Colorpicker
+            $('.my-colorpicker1').colorpicker()
+            //color picker with addon
+            $('.my-colorpicker2').colorpicker()
+
+            //Timepicker
+            $('.timepicker').timepicker({
+                showInputs: false
+            })
+
+
+        })
+    </script>
+
+</body>
+
+</html>

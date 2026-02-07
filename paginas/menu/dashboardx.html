@@ -1,0 +1,727 @@
+﻿ 
+
+
+
+<section class="content">
+    <!---   Dashboard Autogestion -->
+    <div class="row well MyBg-Gris" ng-show="Server.Authentication.ShowAutoGestion">
+
+        <!---   Dashboard Autogestion -->
+
+        <div ng-show="VerVentana===0">
+
+            <div class="col-md-10">
+
+
+                <div class="row">
+
+
+                    <div class="col-md-11">
+                        <div class="row">
+                            <!-- Arriba -->
+
+                            <div class="col-md-4  no-padding">
+                                <div class="input-group  MyWidth100">
+                                    <label class="input-group-addon MyWidth30 MyAlingL Caption">Nombres</label>
+                                    <input type="text" class="form-group form-control input-sm  MyWidth 65MyAlingL" ng-model="EmpleadoActual.nombre" disabled />
+                                </div>
+                            </div>
+
+                            <div class="col-md-4  no-padding">
+                                <div class="input-group MyWidth100">
+                                    <label class="input-group-addon MyWidth30 MyAlingL Caption">Sucursal</label>
+                                    <input type="text" class="form-group form-control input-sm  MyWidth65 MyAlingL" ng-model="EmpleadoActual.empresa" disabled />
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 no-padding">
+                                <div class="input-group MyWidth100">
+                                    <label class="input-group-addon MyWidth30 MyAlingL Caption">Depto.</label>
+                                    <input type="text" class="form-group form-control input-sm  MyWidth65 MyAlingL" placeholder="Departamento" ng-model="EmpleadoActual.departamento" disabled />
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 no-padding">
+                                <div class="input-group MyWidth100">
+                                    <label class="input-group-addon MyWidth30 MyAlingL Caption">Apellidos</label>
+                                    <input type="text" class="form-group form-control input-sm  MyWidth65 MyAlingL" placeholder="Apellidos del empleado" ng-model="EmpleadoActual.apellidos" disabled />
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-4 no-padding">
+                                <div class="input-group MyWidth100">
+                                    <label class="input-group-addon MyWidth30 MyAlingL Caption">Ingreso</label>
+                                    <input type="text" class="form-group form-control input-sm  MyWidth65 MyAlingL" placeholder="Fecha Ingreso" ng-model="EmpleadoActual.fechaingreso" disabled />
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 no-padding">
+                                <div class="input-group MyWidth100">
+                                    <label class="input-group-addon MyWidth30 MyAlingL Caption">Puesto</label>
+                                    <input type="text" class="form-group form-control input-sm  MyWidth65 MyAlingL" ng-model="EmpleadoActual.ocupacion" disabled />
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-4 no-padding">
+                                <div class="input-group MyWidth100">
+                                    <label class="input-group-addon MyWidth30 MyAlingL Caption">Superv.</label>
+                                    <input type="text" class="form-group form-control input-sm  MyWidth65 MyAlingL" placeholder="Departamento" ng-model="EmpleadoActual.supervisor" disabled />
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-4 no-padding">
+                                <div class="input-group MyWidth100">
+                                    <label class="input-group-addon MyWidth30 MyAlingL Caption">Turno</label>
+                                    <input type="text" class="form-group form-control input-sm  MyWidth65 MyAlingL" ng-model="EmpleadoActual.turno" disabled />
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 no-padding">
+                                <div class="input-group MyWidth100">
+                                    <label class="input-group-addon MyWidth30 MyAlingL Caption">E Mail</label>
+                                    <input type="text" class="form-group form-control input-sm  MyWidth65 MyAlingL" ng-model="EmpleadoActual.email" disabled />
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- foto -->
+
+                    <div id="divfotoempleado" class="col-md-1 col-sm-6 col-xs-6 no-padding">
+                        <img src="/fotos/{{Server.Authentication.UserImage}}" Height="97" Width="97" />
+
+                    </div>
+
+
+
+                </div>
+
+
+
+
+
+
+            </div>
+            <div class="col-md-2 col-sm-12 col-xs-12">
+                <div class="info-box">
+                    <span class="info-box-icon Evento-Vacaciones"><i class="fa fa-calendar"></i></span>
+                    <div class="info-box-content">
+                        <span class="info-box-number">{{EmpleadoActual.balance_vacaciones}} dias</span>
+                        <span class="info-box-text" style="font-size :10px;">Vacaciones</span>
+                        
+                        <span class="info-box-text" style="font-size :10px;">Pendientes</span>
+
+                    </div>
+                    <!-- /.info-box-content -->
+                </div>
+                <!-- /.info-box -->
+            </div>
+
+            <div class="row">
+                <!-- Opciones -->
+                <div class="col-md-3"  >
+                    <div class="box sin-padding"  style="overflow:auto; height:{{Server.windowHeight-325}}px">
+                        <div class="box-header no-padding">
+                            <h2 class="box-title">Opciones</h2>
+                            <div class="box-tools">
+
+                            </div>
+                        </div>
+
+                        <div class="box-body ">
+
+
+                            <button type="button" class="btn-block Btn-Opciones btn-lg" ng-click="BtnActualiazarDatos();">
+                                Actualizar Datos
+                                <span class="badge  bg-info pull-right-container My-Blink" style="background-color:Highlight" ng-show="ConsolidadoEventos.debe_actualizar_datos===1">
+
+                                    <small class="label pull-right   " style="font-size:12px;color:red">
+                                        <i class="fa fa-warning"></i>
+                                        Debe Actualizar su informacion!!
+                                    </small>
+
+
+
+
+                                </span>
+                            </button>
+                            <button type="button" class="btn-block Btn-Opciones btn-lg" ng-click="BtnSolicitarVacaciones(0);" style="font-size:large">Vacaciones</button>
+                            <button type="button" class="btn-block Btn-Opciones btn-lg" ng-click="VerVentana=3" ng-hide="true" style="font-size:large">Permisos y Licencias</button>
+                            <button type="button" class="btn-block Btn-Opciones btn-lg" ng-click="VerVentana=5"  style="font-size:large">Consultar Nominas</button>
+
+                            <div class="xTemporal">
+
+                                <!--<button type="button" class="btn-app btn-block btn-lg" ng-click="accesodirecto('/Cumpleanos');" style="background-color:red;color:white;font-size:large">Cumpleaños</button>-->
+
+
+                                <button type="button" class="btn-block Btn-Opciones btn-lg" ng-click="VerVentana=4" ng-hide="true" style="font-size:large">Certificacion</button>
+                                <button type="button" class="btn-block Btn-Opciones btn-lg" ng-hide="true" style="background-color:hotpink;color:white;font-size:large">Incidencias</button>
+
+
+                                <button type="button" class="btn-block Btn-Opciones btn-lg" ng-hide="true" style="font-size:large">Descripcion de Puesto </button>
+
+                                <button type="button" class="btn-block Btn-Opciones btn-lg" ng-click="accesodirecto('/Mi.Calendario.Laboral')" style="font-size:large">Calendario Laboral </button>
+                                <button type="button" class="btn-block Btn-Opciones btn-lg" ng-click="accesodirecto('/GD.Pendientes.empleado');" ng-show="EvaluacionesPendientes.length>0" style="font-size:large">
+                                    Evaluacion
+                                    <span class="badge  bg-info pull-right-container My-Blink" style="background-color:Highlight">
+
+                                        <small class="label pull-right   " style="font-size:12px;color:red">
+                                            <i class="fa fa-warning"></i>
+                                            Debe Completar {{EvaluacionesPendientes.length}} Evaluacion!!
+                                        </small>
+
+
+
+
+                                    </span>
+                                </button>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- /.box -->
+                <div class="col-md-3  ">
+                    <div class="row Temporal">
+                        <div class="box">
+                            <div class="box-header no-padding">
+                                <h2 class="box-title">Consolidado de Incidencias</h2>
+                                <div class="box-tools">
+
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+
+                            <div>
+
+
+                                <table class="table table-bordered table-condensed table-striped " style="margin-bottom: -1em;">
+                                    <thead>
+                                        <tr>
+
+                                            <th style="width: 70%">Evento</th>
+
+                                            <th style="width: 30%">Cantidad</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody style="font-size: 20px " >
+
+                                        <tr>
+
+                                            <td style="width: 70%">Ausencias</td>
+
+                                            <td style="width: 30%"><span class="badge bg-red">{{ConsolidadoEventos.ausencia}}</span></td>
+                                        </tr>
+                                        <tr>
+
+                                            <td style="width: 70%">Tardanzas</td>
+
+                                            <td style="width: 30%"><span class="badge bg-orange">{{ConsolidadoEventos.tardanza}}</span></td>
+                                        </tr>
+                                        <tr>
+
+                                            <td style="width: 70%">Salidas Ante de Hora </td>
+
+                                            <td style="width: 30%"><span class="badge bg-yellow">{{ConsolidadoEventos.salida_ante}}</span></td>
+                                        </tr>
+                                        <tr>
+
+                                            <td style="width: 70%">Dias de Licencia</td>
+
+                                            <td style="width: 30%"><span class="badge bg-maroon">{{ConsolidadoEventos.licencia}}</span></td>
+                                        </tr>
+                                        <tr>
+
+                                            <td style="width: 70%">Dias de Vacaciones disfrutados</td>
+
+                                            <td style="width: 30%"><span class="badge bg-maroon">{{ConsolidadoEventos.vacaciones}}</span></td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+
+
+                            </div>
+                            <!-- /.box-body -->
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="box">
+
+                            <div class="box-header no-padding">
+                                
+                                <i class="fa  fa-calendar-check-o" style="color:DeepPink"></i>
+                                <h3 class="box-title">Cumpleaños de Hoy</h3>
+
+                                <div class="box-tools pull-right">
+
+                                    <button type="button" class="btn btn-box-tool " ng-click="accesodirecto('/Cumpleanos');" style="margin-top : -7px;margin-right: -12px;">
+
+                                        <span data-toggle="tooltip" title="Ver Calendario" class="badge bg-light-blue"><i class="fa  fa-calendar"> </i> Ver Calendario</span>
+
+
+                                    </button>
+
+                                </div>
+                            </div>
+                             
+                            <!-- /.box-header -->
+
+                            <div>
+                                <scrollable-table Watch="CumplesdeHoy" alto="Server.windowHeight-350">
+                                    <table>
+                                        <thead>
+                                            <tr>
+
+                                                <th>Nombres</th>
+
+
+                                            </tr>
+                                        </thead>
+
+                                        <tbody style="height:{{Server.windowHeight-510}}px">
+
+
+                                            <tr ng-pagination="x in CumplesdeHoy" ng-pagination-size="20000">
+
+
+
+                                                <td>{{x.nombres}}</td>
+
+
+                                            </tr>
+
+
+                                        </tbody>
+                                    </table>
+
+                                </scrollable-table>
+                            </div>
+                            <!-- /.box-body -->
+                        </div>
+
+                    </div>
+                </div>
+                
+
+                        <!-- /.box -->
+                        <!-- /.col -->
+                        <div class="col-md-6"  >
+                            <div class="box">
+                                <div class="box-header no-padding">
+                                    <h2 class="box-title">Solicitudes Recientes   </h2>
+                                    <div class="box-tools">
+
+                                    </div>
+
+                                    <!-- /.box-header -->
+                                    <div>
+
+                                        <scrollable-table Watch="AccionesEmpleado" alto="Server.windowHeight-350"  >
+                                            <table>
+
+                                                <thead>
+
+                                                    <tr>
+                                                        <th style="width:24%">Fecha</th>
+                                                        <th style="width:50%">Tipo</th>
+
+                                                        <th style="width:20%">Estatus</th>
+
+                                                    </tr>
+
+                                                </thead>
+                                                <tbody style="max-height:{{Server.windowHeight-285}}px">
+
+                                                    <tr ng-pagination="x in AccionesEmpleado" ng-pagination-size="20000">
+
+                                                        <td style="width:24%">{{x.efectividad}}</td>
+                                                        <td style="width:50%">{{x.descripcion_tipo_accion}} {{x.descripcion}}</td>
+
+                                                        <td style="width:18%">{{x.estatus_accion}}</td>
+                                                    </tr>
+
+                                                </tbody>
+                                            </table>
+                                        </scrollable-table>
+                                    </div>
+                                    <!-- /.box-body -->
+                                </div>
+
+                            </div>
+                            <!-- /.col -->
+                        </div>
+
+                    </div>
+
+
+            <div class="col-md-12 no-padding" style="margin-top: -20px">
+
+                <div class="col-md-4  no-padding"  >
+                    <table id="Autorizar" class="table table-bordered table-condensed table-striped" style="margin-bottom: -1em;">
+
+                        <thead>
+                            <tr width="100%">
+
+
+                                <th  >Resumen Asistencia</th>
+                                 
+                            </tr>
+                        </thead>
+                        <tbody style="max-height:{{Server.windowHeight-225}}px">
+
+
+
+                            <tr>
+
+
+
+
+                                <td >  <semana al-model="semana" al-lista="Server.ThisApp.PeriodosPago.Semanas" alclick="ClickedSemana(fecha)"></semana></td>
+                                
+
+
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                   
+                </div>
+
+                <div class="col-md-8  no-padding">
+                    <table id="Autorizar" class="table table-bordered table-condensed table-striped" style="margin-bottom: -1em;"   >
+
+                        <thead>
+                            <tr width="100%">
+
+
+                                <th width="8%">Lun {{dias.lu}}</th>
+                                <th width="8%">Mar {{dias.ma}}</th>
+                                <th width="8%">Mie {{dias.mi}}</th>
+
+                                <th width="8%">Jue {{dias.ju}}</th>
+                                <th width="8%">Vier {{dias.vi}}</th>
+                                <th width="8%">Sab {{dias.sa}}</th>
+                                <th width="8%">Dom {{dias.do}}</th>
+                            </tr>
+                        </thead>
+                        <tbody style="max-height:{{Server.windowHeight-225}}px">
+
+
+
+                            <tr style="height:40px">
+
+
+
+
+                                <td asistencia-color width="7%">{{asistencia.lu}}</td>
+                                <td asistencia-color width="7%">{{asistencia.ma}}</td>
+                                <td asistencia-color width="7%">{{asistencia.mi}}</td>
+
+                                <td asistencia-color width="7%">{{asistencia.ju}}</td>
+                                <td asistencia-color width="7%">{{asistencia.vi}}</td>
+                                <td asistencia-color width="7%">{{asistencia.sa}}</td>
+                                <td asistencia-color width="7%">{{asistencia.do}}</td>
+
+
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                </div>
+            </div>
+        <!---   Aqui van las ventanas de edicion -->
+        <!---  Actualizar Datos -->
+        <div class="col-md-12" ng-show="VerVentana===2" ng-include="htmldatosempleados">
+            
+        </div>
+        <!---  Familiares-->
+        <div class="col-md-12" ng-show="VerVentana===3" ng-include="htmldatosfamiliares">
+            
+        </div>
+
+        <!---  Vacaciones-->
+        <div class="col-md-12" ng-show="VerVentana===1" ng-include="htmldatosvacaciones">
+         
+
+
+        </div>
+         
+
+
+
+        <section class="content" ng-show="VerVentana===999">
+
+            <div class="panel panel-primary col-md-12">
+                <div encabezadosecundario ng-click="atras(1);"></div>
+
+                <div ng-controller="Supervisor.Incidencias" ng-include="htmldatosInidencia"></div>
+            </div> <!-- Panell -->
+            <!-- Modal -->
+
+        </section>
+
+    </div> 
+
+
+
+    <!---   Dashboard General-->
+    <div ng-show="!Server.Authentication.ShowAutoGestion">
+        <!--Cuadros de notificaciones-->
+        <table style="background:transparent">
+            <tbody class="PortaNotificaciones" style="background:transparent">
+                <tr style="background:transparent">
+                     
+                    <!-- Actualizacion Ponches -->
+                    <th class="DashbCajaNotificaciones">
+                        <div class="info-box">
+                            <span class="info-box-icon bg-aqua" style=" background-color: #f57f17 !important;" ><i class="fa fa-refresh"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Reloj Ponchador</span>
+                                <span class="info-box-number" style="font-size:small;color:cornflowerblue ">{{DashBoard.fecha_recogida_ponche}}</span>
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+
+                    </th>
+
+                    <!-- Aprobar Solicitudes -->
+                    <th class="DashbCajaNotificaciones" ng-click="accesodirecto('/AprobarAccion');" onmouseover="this.style.cursor='pointer';" ng-show="DashBoard.acciones>0">
+                        <div class="info-box">
+                            <span class="info-box-icon bg-aqua"><i class="ion ion-android-checkmark-circle"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Aprobar Solicitudes</span>
+                                <span class="info-box-number">{{DashBoard.acciones}}</span>
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+
+                    </th>
+                    <!-- /.Cumpleaños -->
+                    <th class="DashbCajaNotificaciones" ng-click="accesodirecto('/Cumpleanos');" onmouseover="this.style.cursor='pointer';" ng-show="DashBoard.cumple_ano>0">
+                        <div class="info-box">
+                            <span class="info-box-icon bg-red"><i class="fa fa-calendar-check-o"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Cumpleaños</span>
+                                <span class="info-box-number">{{DashBoard.cumple_ano}}</span>
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </th>
+                    <!-- /.Subalternos -->
+
+
+                    <th class="DashbCajaNotificaciones" ng-click="accesodirecto('/Supervisor.Subalternos');" ng-show="DashBoard.supervisados>0">
+                        <div class="info-box">
+                            <span class="info-box-icon bg-maroon"><i class="ion ion-ios-people-outline"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Subalternos</span>
+                                <span class="info-box-number">{{DashBoard.supervisados}}</span>
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </th>
+                    <!-- /.Vacaciones -->
+                    <th class="DashbCajaNotificaciones" ng-click="accesodirecto('/Supervisor.Vacaciones');" ng-show="DashBoard.Vacaciones>0">
+                        <div class="info-box">
+                            <span class="info-box-icon bg-yellow"><i class="ion ion-ios-people-outline"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Vacaciones</span>
+                                <span class="info-box-number">*</span>
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </th>
+
+                    <!-- /.Evaluaciones -->
+                    <th class="DashbCajaNotificaciones" ng-click="accesodirecto('/GD.Pendientes.empleado');" ng-show="EvaluacionesPendientes.length>0">
+                        <div class="info-box">
+                            <span class="info-box-icon GdCerrada"><i class="fa fa-street-view"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Evaluaciones Pend.</span>
+                                <span class="info-box-number">{{EvaluacionesPendientes.length}}</span>
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </th>
+                    <!-- /.col -->
+                </tr>
+            </tbody>
+
+        </table>
+
+
+
+
+
+        <div class="row">
+            <div class="col-md-4 ">
+
+
+                <div class="box">
+
+                    <div class="box-header no-padding">
+
+                        <i class="fa  fa-calendar-check-o" style="color:DeepPink"></i>
+                        <h3 class="box-title">Cumpleaños de Hoy</h3>
+                        <div class="box-tools pull-right">
+
+                            <button type="button" class="btn btn-box-tool " ng-click="accesodirecto('/Cumpleanos');">
+
+                                <span data-toggle="tooltip" title="Ver Calendario" class="badge bg-light-blue"><i class="fa  fa-calendar"> </i> Ver Calendario</span>
+
+
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- /.box-header -->
+
+                    <div>
+
+                        <scrollable-table Watch="CumplesdeHoy" alto="Server.windowHeight-450" id="sCumpc">
+
+                            <table id="Cumpleshoy">
+                                <thead>
+                                    <tr>
+
+                                        <th sort by="order" reverse="reverse" order="'nombres'">Nombres</th>
+                                        <th sort by="order" reverse="reverse" order="'empresa'">Sucursal</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+
+                                    <tr ng-pagination="x in CumplesdeHoy| orderBy:order:reverse" ng-pagination-size="20000">
+
+
+
+                                        <td>{{x.nombres}}</td>
+
+                                        <td>{{x.empresa}}</td>
+                                    </tr>
+
+
+                                </tbody>
+                            </table>
+                        </scrollable-table>
+
+                    </div>
+                    <!-- /.box-body -->
+                </div>
+
+
+            </div>
+            <div class="col-md-7  pull-right ">
+
+
+                <div class="box box-default  ">
+
+                    <div class="box-header no-padding">
+
+                        <i class="fa  fa-calendar-check-o" style="color:DeepPink"></i>
+                        <h3 class="box-title">Head Count  Mes Actual</h3>
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
+                            <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-remove"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- /.box-header -->
+
+                    <div class="box-body" display: none;>
+
+                        <scrollable-table Watch="HeadCount" alto="Server.windowHeight-450" id="sHeadc">
+
+
+                            <table id="Headc">
+                                <thead>
+                                    <tr>
+
+                                        <th>Localidad</th>
+                                        <th>{{fecha_inicial}}     </th>
+                                        <th>Ingreso</th>
+                                        <th>Salidas</th>
+                                        <th>{{fecha_final}}     </th>
+                                        <th>Head Count</th>
+                                        <th>Indice</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+
+                                    <tr ng-pagination="x in HeadCount| orderBy:order:reverse" ng-pagination-size="20000">
+
+
+
+                                        <td>{{x.descripcion}}</td>
+
+                                        <td>{{x.head_inicial}}</td>
+                                        <td>{{x.ingresos}}</td>
+                                        <td>{{x.salidas}}</td>
+                                        <td>{{x.head_final}}</td>
+                                        <td>{{x.head_count}}</td>
+                                        <td>{{x.indice}}%</td>
+                                    </tr>
+
+                                    <tr class="alfoot">
+
+                                        <th style="width: 20%">Totales</th>
+                                        <th>{{HeadCountTotal.head_inicial}}</th>
+                                        <th>{{HeadCountTotal.ingresos}}</th>
+                                        <th>{{HeadCountTotal.salidas}}</th>
+                                        <th>{{HeadCountTotal.head_final}}</th>
+                                        <th>{{HeadCountTotal.head_count}}</th>
+                                        <th>{{HeadCountTotal.indice}}%</th>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </scrollable-table>
+                    </div>
+                    <!-- /.box-body -->
+                </div>
+
+
+            </div>
+        </div>
+
+
+        <div class="col-md-12">
+            <div style="width:100%;float:left;padding-top:1px ;padding-bottom:15px">
+                 
+                <div id="Asistencia"></div>
+            </div>
+
+        </div>
+
+        
+        <!-- /.row -->
+    </div>
+</section>
+
+

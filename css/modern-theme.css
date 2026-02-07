@@ -1,0 +1,335 @@
+/* Modern Theme Overrides - SaaS Edition (Strict Light Mode) */
+
+/* --- 1. Typography & Global --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-page: #ffffff;
+    --bg-surface: #f3f4f6;
+    /* Light gray surface */
+    --accent-color: #0f766e;
+    /* Sophisticated Teal/Deep Blue */
+    --accent-hover: #115e59;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+    --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+body {
+    font-family: 'Inter', sans-serif !important;
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+}
+
+/* --- 2. Sidebar (Strict Light Mode) --- */
+.main-sidebar,
+.left-side {
+    background: #ffffff !important;
+    border-right: 1px solid var(--border-color);
+    box-shadow: none !important;
+}
+
+.user-panel {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.user-panel p {
+    color: var(--text-primary) !important;
+    font-weight: 600;
+}
+
+.sidebar-menu>li>a {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    border-radius: 6px;
+    margin: 4px 12px;
+}
+
+.sidebar-menu>li:hover>a,
+.sidebar-menu>li.active>a {
+    background-color: var(--bg-surface) !important;
+    color: var(--accent-color) !important;
+    border-left: none !important;
+    font-weight: 600;
+}
+
+.sidebar-menu>li.active>a>i {
+    color: var(--accent-color) !important;
+}
+
+/* --- 3. Header (Minimalist White) --- */
+.main-header .navbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: none !important;
+}
+
+.main-header .logo {
+    background-color: #ffffff !important;
+    color: var(--accent-color) !important;
+    font-weight: 800;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-custom-menu .nav>li>a {
+    color: var(--text-secondary) !important;
+}
+
+.navbar-custom-menu .nav>li>a:hover {
+    background: var(--bg-surface) !important;
+    color: var(--accent-color) !important;
+}
+
+/* --- 4. Cards & Content (SaaS Panels) --- */
+.content-wrapper {
+    background-color: var(--bg-surface) !important;
+}
+
+.box,
+.card,
+.panel {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--card-shadow) !important;
+    margin-bottom: 24px;
+}
+
+.box-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 16px 24px !important;
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+.box-header .box-title {
+    font-size: 1.125rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+}
+
+/* Remove colored bars/banners */
+.box.box-solid.box-primary>.box-header,
+.box.box-solid.box-success>.box-header,
+.box.box-solid.box-warning>.box-header,
+.box.box-solid.box-danger>.box-header {
+    background: #ffffff !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* --- 5. Data Tables (Clean, Borderless) --- */
+.table {
+    border: none !important;
+    margin-bottom: 0 !important;
+}
+
+.table>thead>tr>th {
+    background-color: #ffffff !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-color) !important;
+    border-top: none !important;
+    padding: 12px 24px !important;
+}
+
+.table>tbody>tr>td {
+    background-color: #ffffff !important;
+    border-top: 1px solid var(--border-color) !important;
+    color: var(--text-primary);
+    padding: 16px 24px !important;
+    vertical-align: middle !important;
+}
+
+/* Rounded corners for table container */
+.table-responsive {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Use Pill Badges for Status */
+.badge,
+.label {
+    border-radius: 9999px !important;
+    /* Fully rounded pill */
+    padding: 4px 10px !important;
+    font-weight: 500;
+    font-size: 0.75rem;
+    box-shadow: none !important;
+}
+
+/* Soft colors for badges */
+.bg-red,
+.label-danger {
+    background-color: #fecaca !important;
+    color: #991b1b !important;
+}
+
+.bg-yellow,
+.label-warning {
+    background-color: #fef3c7 !important;
+    color: #92400e !important;
+}
+
+.bg-green,
+.label-success {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+}
+
+.bg-blue,
+.label-primary {
+    background-color: #dbeafe !important;
+    color: #1e40af !important;
+}
+
+.bg-aqua,
+.label-info {
+    background-color: #cffafe !important;
+    color: #155e75 !important;
+}
+
+/* --- 6. Forms (Floating Layouts) --- */
+.form-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.form-control {
+    border-radius: 8px !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 10px 14px !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+    height: 42px !important;
+    color: var(--text-primary) !important;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1) !important;
+    /* Teal glow */
+}
+
+/* Remove heavy input-group addons */
+.input-group-addon {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--text-secondary) !important;
+    font-size: 1.1rem;
+}
+
+/* --- 7. Buttons (Modern Pills) --- */
+.btn {
+    border-radius: 9999px !important;
+    /* Pill shape */
+    padding: 8px 20px !important;
+    font-weight: 500;
+    font-size: 0.875rem;
+    border: 1px solid transparent;
+    box-shadow: none !important;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover) !important;
+}
+
+/* Secondary Actions */
+.btn-default {
+    background-color: #ffffff !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.btn-default:hover {
+    background-color: var(--bg-surface) !important;
+    border-color: #d1d5db !important;
+}
+
+/* Remove Icons from specific buttons if needed, or style them subtly */
+.btn i {
+    margin-right: 6px;
+}
+
+/* Hide undesired elements specific to legacy design */
+.box-tools.pull-right button {
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+}
+
+/* Fix for specific app styles seen in usage - override 'MyWidth30' label boxes */
+.input-group-addon.MyWidth30.MyAlingL.Caption {
+    background: transparent !important;
+    border: none !important;
+    text-align: left;
+    padding-left: 0;
+    color: var(--text-secondary);
+    font-weight: 500;
+    width: 100% !important;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.input-group.MyWidth100 {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.form-control.MyWidth65 {
+    width: 100% !important;
+}
+
+/* Reset specific background utility classes */
+.MyBg-Gris {
+    background-color: var(--bg-surface) !important;
+}
+
+/* Fix table container corners */
+.box-body>div>table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* --- 8. Login Page Alignment --- */
+.content-wrapper>section.content[ng-switch-when="false"] {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+    /* Occupy most of the screen height */
+    padding-bottom: 50px;
+}
+
+/* Ensure the login component behaves as a contained block */
+loggin {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    /* Standard login box width */
+    margin: 0 auto;
+}

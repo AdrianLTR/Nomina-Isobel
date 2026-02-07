@@ -1,0 +1,328 @@
+<section class="content" style="padding-top:20px" ng-controller="Nomina.Conceptos">
+
+  <!-- ===== LISTA ===== -->
+  <div class="row" ng-show="VerVentana===0">
+    <div class="col-md-12">
+      <div class="box box-solid box-default" style="border:none; box-shadow:none; background:transparent">
+
+        <div class="box-header"
+             style="background:transparent !important; border-bottom:none !important; padding: 0 0 20px 0 !important;">
+          <div class="row">
+            <div class="col-md-6">
+              <h3 class="box-title" style="font-size: 24px; font-weight: 700; color: #111827;">Conceptos de Nómina</h3>
+            </div>
+            <div class="col-md-6 text-right">
+              <button class="btn btn-primary" ng-click="BtnNewRecord()">
+                <i class="fa fa-plus"></i> Nuevo Concepto
+              </button>
+              <button class="btn btn-default"
+                      ng-click="Server.ExportExcell('#TblConceptos','ConceptosNomina')"
+                      ng-show="Registros.length>0" style="margin-left:8px">
+                <i class="fa fa-download"></i> Exportar
+              </button>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:20px" ng-show="Registros_original.length>0">
+            <div class="col-md-12">
+              <div class="input-group"
+                   style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; max-width: 650px;">
+                <span class="input-group-addon" style="background:transparent; border:none; padding-left:16px">
+                  <i class="fa fa-search" style="color:#9ca3af"></i>
+                </span>
+                <input type="text" class="form-control"
+                       style="border:none; box-shadow:none; padding-left:0; background:transparent"
+                       placeholder="Buscar por Código, Descripción, Tipo..."
+                       ng-model="TextBuscar">
+                <span class="input-group-btn">
+                  <button class="btn btn-default"
+                          style="border:none; background:transparent; color:#6b7280"
+                          ng-click="BtnRefreshRecord()" title="Refrescar">
+                    <i class="fa fa-refresh"></i>
+                  </button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-body"
+             style="background: white; border-radius: 12px; padding: 0; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);">
+          <div class="table-responsive">
+            <scrollable-table Watch="Registros" alto="Server.windowHeight-300">
+              <table id="TblConceptos" al-filtrar
+                     original-array="Registros_original"
+                     filtered-array="Registros"
+                     filter-input="TextBuscar"
+                     class="table table-hover">
+                <thead>
+                  <tr>
+                    <th style="padding-left:24px" width="10%">Código</th>
+                    <th>Descripción</th>
+                    <th width="10%">Tipo</th>
+                    <th width="12%">Método</th>
+                    <th width="10%">Aplica</th>
+                    <th width="10%">Estatus</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-pagination="x in Registros | orderBy:order:reverse"
+                      ng-pagination-size="4000"
+                      ng-click="VerRegistro(x)"
+                      style="cursor:pointer">
+                    <td style="padding-left:24px; font-weight:600">{{x.codigo_concepto}}</td>
+                    <td>{{x.descripcion}}</td>
+                    <td>
+                      <span class="label"
+                            ng-class="{'label-success': x.tipo==='I', 'label-danger': x.tipo==='D'}">
+                        {{x.tipo==='I' ? 'Ingreso' : 'Deducción'}}
+                      </span>
+                    </td>
+                    <td><span class="label label-info">{{x.metodo}}</span></td>
+                    <td>{{x.aplica_quincena}}</td>
+                    <td>
+                      <span class="label"
+                            ng-class="{'label-success': x.estatus==='A', 'label-danger': x.estatus!=='A'}">
+                        {{x.estatus==='A' ? 'Activo' : 'Inactivo'}}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </scrollable-table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EDICIÓN ===== -->
+  <div class="min-h-screen bg-gray-50 flex flex-col font-sans" ng-show="VerVentana===1">
+
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <button class="flex items-center text-gray-500 hover:text-blue-600 transition-colors gap-2 group"
+                ng-click="atras()">
+          <div class="bg-gray-100 p-2 rounded-lg group-hover:bg-blue-50 transition-colors">
+            <i class="fa fa-arrow-left text-sm group-hover:text-blue-600"></i>
+          </div>
+          <div>
+            <span class="text-xs font-medium uppercase tracking-wide text-gray-400 block">Navigation</span>
+            <span class="text-sm font-semibold text-gray-700 group-hover:text-blue-600">Volver a la lista</span>
+          </div>
+        </button>
+
+        <div class="h-8 w-px bg-gray-200 mx-2"></div>
+
+        <div>
+          <h1 class="text-xl font-bold text-gray-900 tracking-tight">Edición de Concepto</h1>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">
+              Código: {{Record.codigo_concepto || 'Nuevo'}}
+            </span>
+            <span class="text-xs text-gray-500" ng-if="Record.descripcion">{{Record.descripcion}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="px-4 py-2.5 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+                ng-click="atras()">Cancelar</button>
+
+        <button class="px-6 py-2.5 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 shadow-md flex items-center gap-2"
+                ng-click="BtnUpdateRecord()">
+          <i class="fa fa-save"></i> Salvar
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 max-w-7xl mx-auto w-full">
+
+      <!-- Sección: Datos Básicos -->
+      <section class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="bg-blue-100 p-2 rounded-lg text-blue-600">
+              <i class="fa fa-tag"></i>
+            </div>
+            <h2 class="text-lg font-bold text-gray-900">Datos del Concepto</h2>
+          </div>
+        </div>
+
+        <div class="p-6 md:p-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-gray-700">Código <span class="text-red-500">*</span></label>
+              <input type="number" ng-model="Record.codigo_concepto" required
+                     class="w-full h-11 px-4 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+            </div>
+
+            <div class="space-y-2 md:col-span-2">
+              <label class="block text-sm font-semibold text-gray-700">Descripción <span class="text-red-500">*</span></label>
+              <input type="text" ng-model="Record.descripcion" required
+                     class="w-full h-11 px-4 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                     placeholder="Ej. Incentivo, Seguro, Descuento préstamo...">
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-gray-700">Tipo</label>
+              <select ng-model="Record.tipo" class="w-full h-11 px-4 rounded-lg border-gray-300 bg-white">
+                <option value="I">Ingreso</option>
+                <option value="D">Deducción</option>
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-gray-700">Aplica a</label>
+              <select ng-model="Record.aplica_quincena" class="w-full h-11 px-4 rounded-lg border-gray-300 bg-white">
+                <option value="AMBAS">Ambas</option>
+                <option value="15">Quincena 15</option>
+                <option value="30">Quincena 30</option>
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-gray-700">Estatus</label>
+              <select ng-model="Record.estatus" class="w-full h-11 px-4 rounded-lg border-gray-300 bg-white">
+                <option value="A">Activo</option>
+                <option value="I">Inactivo</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección: Método de cálculo -->
+      <section class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="bg-purple-100 p-2 rounded-lg text-purple-600">
+              <i class="fa fa-calculator"></i>
+            </div>
+            <h2 class="text-lg font-bold text-gray-900">Cálculo</h2>
+          </div>
+        </div>
+
+        <div class="p-6 md:p-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-gray-700">Método</label>
+              <select ng-model="Record.metodo" class="w-full h-11 px-4 rounded-lg border-gray-300 bg-white">
+                <option value="FIJO">Fijo</option>
+                <option value="PORC">Porcentaje</option>
+                <option value="FORMULA">Fórmula</option>
+              </select>
+            </div>
+
+            <div class="space-y-2" ng-show="Record.metodo==='FIJO'">
+              <label class="block text-sm font-semibold text-gray-700">Valor fijo</label>
+              <input type="number" ng-model="Record.valor_fijo"
+                     class="w-full h-11 px-4 rounded-lg border-gray-300 bg-white">
+            </div>
+
+            <div class="space-y-2" ng-show="Record.metodo==='PORC'">
+              <label class="block text-sm font-semibold text-gray-700">% (0-100)</label>
+              <input type="number" ng-model="Record.porcentaje"
+                     class="w-full h-11 px-4 rounded-lg border-gray-300 bg-white">
+            </div>
+
+            <div class="space-y-2" ng-show="Record.metodo==='PORC'">
+              <label class="block text-sm font-semibold text-gray-700">Base del %</label>
+              <select ng-model="Record.base_porcentaje" class="w-full h-11 px-4 rounded-lg border-gray-300 bg-white">
+                <option value="SALARIO">Salario</option>
+                <option value="BRUTO">Bruto</option>
+                <option value="NETO">Neto</option>
+                <option value="HORAS_EXTRAS">Horas Extras</option>
+              </select>
+            </div>
+
+            <div class="space-y-2 md:col-span-3" ng-show="Record.metodo==='FORMULA'">
+              <label class="block text-sm font-semibold text-gray-700">Fórmula</label>
+              <input type="text" ng-model="Record.formula"
+                     class="w-full h-11 px-4 rounded-lg border-gray-300 bg-white"
+                     placeholder="Ej: (SALARIO/23.83) * DIAS_TRABAJADOS">
+              <div class="text-xs text-gray-500">
+                Nota: esta fórmula la resolverá el backend. Aquí solo la definimos.
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-gray-700">Orden impresión</label>
+              <input type="number" ng-model="Record.orden"
+                     class="w-full h-11 px-4 rounded-lg border-gray-300 bg-white">
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección: Flags / Impactos -->
+      <section class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="bg-green-100 p-2 rounded-lg text-green-600">
+              <i class="fa fa-sliders"></i>
+            </div>
+            <h2 class="text-lg font-bold text-gray-900">Configuración</h2>
+          </div>
+        </div>
+
+        <div class="p-6 md:p-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+              <div>
+                <h3 class="text-sm font-bold text-gray-900">Afecta TSS</h3>
+                <p class="text-xs text-gray-500">Incluye este concepto en bases de seguridad social</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" ng-model="Record.afecta_tss" ng-true-value="'S'" ng-false-value="'N'" class="sr-only peer">
+                <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+              <div>
+                <h3 class="text-sm font-bold text-gray-900">Afecta ISR</h3>
+                <p class="text-xs text-gray-500">Incluye este concepto en cálculo de impuestos</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" ng-model="Record.afecta_isr" ng-true-value="'S'" ng-false-value="'N'" class="sr-only peer">
+                <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+              <div>
+                <h3 class="text-sm font-bold text-gray-900">Imprimible</h3>
+                <p class="text-xs text-gray-500">Se mostrará en el recibo</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" ng-model="Record.imprimible" ng-true-value="'S'" ng-false-value="'N'" class="sr-only peer">
+                <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+              <div>
+                <h3 class="text-sm font-bold text-gray-900">Editable en nómina</h3>
+                <p class="text-xs text-gray-500">Permite editar valor por empleado en el periodo</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" ng-model="Record.editable" ng-true-value="'S'" ng-false-value="'N'" class="sr-only peer">
+                <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+              </label>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="h-10"></div>
+    </main>
+  </div>
+</section>

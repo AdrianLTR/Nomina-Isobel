@@ -1,0 +1,266 @@
+﻿
+
+        <ul class="sidebar-menu" data-widget="tree">
+            <!--Recursos Humanos -->
+
+
+            <li class="treeview" ng-show="Server.MenuPermiso('MnuRecursosHumanos')">
+
+
+                <a href="#">
+                    <i class="fa fa-users" style="color:indigo"></i> <span>Recursos Humanos</span>
+                    <span class="pull-right-container">
+                        <i class="fa fa-angle-left pull-right"></i>
+                    </span>
+                </a>
+                <ul class="treeview-menu">
+
+                    <li class="treeview" ng-show="Server.MenuPermiso('SubMnuRHMaestros')">
+                        <a>
+                            <i class="fa  fa-gear" style="color:orangered"></i>Maestros
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li ng-show="Server.MenuPermiso('OptEmpleados')">  <a href="#MaestroEmpleados"><i class="fa fa-address-card" style="color:orangered"></i>Empleados</a></li>
+                            <li ng-show="Server.MenuPermiso('OptOcupaciones')"><a href="#Ocupaciones"><i class="fa  fa-sitemap" style="color:darkmagenta"></i>Ocupaciones</a></li>
+                            <li ng-show="Server.MenuPermiso('OptDepartamentos')"><a href="#Departamentos"><i class="fa fa-circle-o"></i>Departamentos</a></li>
+                            <li ng-show="Server.MenuPermiso('OptSucursales')"><a href="#Sucursales"><i class="fa fa-circle-o"></i>Surcursales</a></li>
+
+
+                        </ul>
+                    </li>
+
+
+                    <li class="treeview" ng-show="Server.MenuPermiso('SubMnuRHAcciones')">
+                        <a>
+                            <i class="fa  fa-street-view" style="color:crimson"></i>Acciones de Personal
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li ng-show="Server.MenuPermiso('OptAccion')">
+                                <a href="#RegistroAccion"><i class="fa fa-newspaper-o" style="color:blue"></i>Registro de Acciones</a>
+                            </li>
+                            <li ng-show="Server.MenuPermiso('OptAprobarAccion')">
+                                <a href="#AprobarAccion"><i class="fa fa-check-circle" style="color:coral"></i>Solicitudes</a>
+                            </li>
+                            <li ng-show="Server.MenuPermiso('OptHeadCount')">
+                                <a href="#Headcount"><i class="fa fa-circle-o"></i>Head Count</a>
+                            </li>
+                            <li ng-show="Server.MenuPermiso('OptRptVaca')">
+                                <a href="#ListadoVacaciones"><i class="fa fa-circle-o"></i>Listado de Vacaciones</a>
+                            </li>
+
+                            <li ng-show="Server.MenuPermiso('OptMovimientoRh')">
+                                <a href="#Movimientopersonal"><i class="fa fa-circle-o"></i>Movimiento de personal</a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+
+
+                    <li class="treeview" ng-show="Server.MenuPermiso('SubMnuGD')">
+                        <a>
+                            <i class="fa fa-address-card" style="color:dodgerblue"></i>Gestión de Desempeño
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+
+
+
+                            <li class="treeview" ng-show="Server.MenuPermiso('SubMnuGDMaestro')">
+                                <a>
+                                    <i class="fa  fa-gear" style="color:orangered"></i>Maestro
+                                    <span class="pull-right-container">
+                                        <i class="fa fa-angle-left pull-right"></i>
+                                    </span>
+                                </a>
+                                <ul class="treeview-menu">
+                                    <li ng-show="Server.MenuPermiso('GD.Competencias')">  <a href="#GD.Competencias"><i class="fa fa-address-card" style="color:orangered"></i>Competencias</a></li>
+                                    <li ng-show="Server.MenuPermiso('GD.Formularios')"><a href="#GD.Formularios"><i class="fa  fa-sitemap" style="color:darkmagenta"></i>Formularios</a></li>
+
+
+
+                                </ul>
+                            </li>
+
+
+
+
+                            <li class="treeview" ng-show="Server.MenuPermiso('SubGdEvaluaciones')">
+                                <a>
+                                    <i class="fa  fa-gear" style="color:orangered"></i>Evaluaciones
+                                    <span class="pull-right-container">
+                                        <i class="fa fa-angle-left pull-right"></i>
+                                    </span>
+                                </a>
+                                <ul class="treeview-menu">
+
+
+
+
+                                    <li ng-show="Server.MenuPermiso('GD.Evaluacion')"><a href="#GD.Evaluacion"><i class="fa fa-newspaper-o" style="color:deepskyblue"></i>Registro</a></li>
+                                    <li ng-show="Server.MenuPermiso('GD.Crear.Evaluacion')"><a href="#GD.Crear.Evaluacion"><i class="fa fa-circle-o" style="color:orangered"></i>Crear </a></li>
+
+                                    <li ng-show="Server.MenuPermiso('GD.Pendiente.Consulta')"><a href="#GD.Pendiente.Consulta"><i class="fa fa-edit" style="color:red"></i>Pendientes</a></li>
+                                    <li ng-show="Server.MenuPermiso('GD.Completas')"><a href="#GD.Completas"><i class="fa fa-check-square" style="color:forestgreen"></i>Completas</a></li>
+
+
+
+                                </ul>
+                            </li>
+
+                            <li class="treeview" ng-show="Server.MenuPermiso('SubGdIndicadores')">
+                                <a>
+                                    <i class="fa  fa-gear" style="color:orangered"></i>Indicadores
+                                    <span class="pull-right-container">
+                                        <i class="fa fa-angle-left pull-right"></i>
+                                    </span>
+                                </a>
+                                <ul class="treeview-menu">
+                                    <li ng-show="Server.MenuPermiso('GD.I.Catalogo')"><a href="#GD.I.Catalogo"><i class="fa  fa-sitemap" style="color:darkmagenta"></i>Catalogo</a></li>
+                                    <li ng-show="Server.MenuPermiso('GD.I.Evaluacion')"><a href="#GD.I.Evaluacion"><i class="fa fa-newspaper-o" style="color:deepskyblue"></i>Evaluacion</a></li>
+                                    <li ng-show="Server.MenuPermiso('GD.I.Evaluacion')"><a href="#GD.I.Resultados"><i class="fa  fa-sitemap" style="color:darkmagenta"></i>Resultados </a></li>
+
+
+
+
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Supervisores -->
+            <li class="treeview" ng-show="Server.MenuPermiso('MnuSupervisor')">
+                <a href="#">
+                    <i class="fa fa-users" style="color:royalblue"></i> <span>Surpervisores</span>
+                    <span class="pull-right-container">
+                        <i class="fa fa-angle-left pull-right"></i>
+                    </span>
+                </a>
+                <ul class="treeview-menu">
+                    <li ng-show="Server.MenuPermiso('OptAprobarAccion')">
+                        <a href="#AprobarAccion"><i class="fa fa-check-circle" style="color:coral"></i>Solicitudes</a>
+                    </li>
+
+                    <li ng-show="Server.MenuPermiso('OptSupOrganigrama')"><a href="#Supervisor.Subalternos"><i class="fa  fa-clock-o" style="color:deepskyblue"></i>Organigrama</a></li>
+
+                    <!--<li ><a href="#Supervisor.Vacaciones"><i class="fa fa-calendar" style="color:goldenrod"></i>Calendario de Vacaciones</a></li>-->
+                    <li ng-show="Server.MenuPermiso('OptIncidencias')"><a href="#Supervisor.Incidencias"><i class="fa fa-calendar" style="color:goldenrod"></i>Calendario de Incidencias</a></li>
+
+                    <li ng-show="Server.MenuPermiso('GD.sup.Evaluaciones')"><a href="#GD.Pendientes.empleado"><i class="fa fa-edit" style="color:red"></i>Evaluaciones</a></li>
+
+                    <li ><a href="#Accion.Cambio.Turno"><i class="fa fa-edit" style="color:red"></i>Cambio de Turno</a></li>
+
+
+                </ul>
+                <!-- Para
+                <ul class="treeview-menu">
+
+                    <li ng-click="DescargarFotos();" ng-show="Server.MenuPermiso('OptRelojes')"><a><i class="fa  fa-user" style="color:deepskyblue"></i>Descargar Fotos Empleados</a></li>
+                </ul>
+                    -->
+            </li>
+            <!-- Para Control de Asistencia -->
+            <li class="treeview" ng-show="Server.MenuPermiso('MnuAsistencia')">
+
+
+
+
+                <a href="#">
+                    <i class="fa  fa-clock-o" style="color:red"></i> <span>Control de Asistencia</span>
+                    <span class="pull-right-container">
+                        <i class="fa fa-angle-left pull-right"></i>
+                    </span>
+                </a>
+
+
+                <ul class="treeview-menu">
+                    <li ng-show="Server.MenuPermiso('OptSupListadoAsistencia')">  <a href="#Sup.Asistencia.Asistencia"><i class="fa fa-address-card" style="color:orangered"></i>Listado de Asistencia</a></li>
+                    <li ng-show="Server.MenuPermiso('OptSupAsistencia')">  <a href="#Sup.Asistencia.Diaria"><i class="fa fa-address-card" style="color:orangered"></i>Asistencia Diaria</a></li>
+                    <li ng-show="Server.MenuPermiso('OptSupAsistenciaSemanal')">  <a href="#Sup.Asistencia.Semanal"><i class="fa fa-address-card" style="color:mediumvioletred"></i>Asistencia Semanal</a></li>
+
+                    <li ng-show="Server.MenuPermiso('OptSupRegistroHoras')">  <a href="#Sup.Asistencia.Tarjeta"><i class="fa fa-address-card" style="color:cadetblue"></i>Registro de horas</a></li>
+
+                    <li class="treeview" ng-show="Server.MenuPermiso('SubMnuTotalHoras')">
+                        <a>
+                            <i class="fa fa-calculator" style="color:orangered"></i><i style="color:#1087dd;font:bold">Totales de Horas</i>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li ng-show="Server.MenuPermiso('OptSupHorasExtras')"><a href="#Horas.Extras"><i class="fa fa-calendar-minus-o" style="color:deepskyblue"></i>Horas Extras</a></li>
+                            <li ng-show="Server.MenuPermiso('OptSupHorasResumen')"><a href="#Horas.Extras.Resumen"><i class="fa fa-calendar-minus-o" style="color:darkturquoise"></i>Resumen de Horas</a></li>
+                            <li ng-show="Server.MenuPermiso('OptSupHorasExtrasMEnsual')"><a href="#Horas.Extras.Mensual"><i class="fa fa-list-alt" style="color:tomato"></i>Horas Extras Mensual</a></li>
+
+                        </ul>
+                    </li>
+                    <li ng-show="Server.MenuPermiso('OptSupRelAutorizacion')"><a href="#Asistencia.Autorizar.Subalternos"><i class="fa fa-check-square" style="color:brown"></i>Autorizacion de horas</a></li>
+
+
+                    <li class="treeview" ng-show="Server.MenuPermiso('SubMnuHorasCalendar')">
+                        <a>
+                            <i class="fa fa-calendar-minus-o" style="color:orangered"></i><i style="color:#1087dd;font:bold">Calendarios</i>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li ng-show="Server.MenuPermiso('SupEmpleado.Eventos')"><a href="#Sup.Empleado.Eventos"><i class="fa fa-calendar-minus-o" style="color:deeppink"></i>Eventos del empleado</a></li>
+                            <li ng-show="Server.MenuPermiso('OptSupEstatusAsistencia')"><a href="#Sup.Asistencia.Estatus"><i class="fa fa-calendar-minus-o" style="color:brown"></i>Calendario Anual</a></li>
+
+                            <li ng-show="Server.MenuPermiso('OptSupRelCalendarioTurno')"><a href="#Sup.Calendario.Turnos"><i class="fa fa-calendar-minus-o" style="color:darkorchid"></i>Calendario de Turnos</a></li>
+                            <li ng-show="Server.MenuPermiso('OptSupRelCalendarioTeam')"><a href="#Sup.Calendario.Turnos.Team"><i class="fa fa-calendar-minus-o" style="color:firebrick"></i>Calendario de Team</a></li>
+
+                        </ul>
+                    </li>
+
+
+
+                </ul>
+
+            </li>
+            <!-- Administrar Sistema -->
+            <li class="treeview" ng-show="Server.MenuPermiso('MnuSysAdmin')">
+                <a href="#">
+                    <i class="fa fa-gear" style="color:red"></i> <span>Administrador</span>
+                    <span class="pull-right-container">
+                        <i class="fa fa-angle-left pull-right"></i>
+                    </span>
+                </a>
+                <ul class="treeview-menu">
+                    <li ng-show="Server.MenuPermiso('OptEmpresas')"><a href="#Empresas"><i class="fa  fa-home" style="color:forestgreen"></i>Empresas y Sucursales</a></li>
+                    <li ng-show="Server.MenuPermiso('OptRelojes')"><a href="#Relojes"><i class="fa  fa-clock-o" style="color:deepskyblue"></i>Relojes Ponchadores</a></li>
+
+                    <li ng-show="Server.MenuPermiso('OptDominio')"><a href="#Datos.Comunes"><i class="fa  fa-clock-o" style="color:deepskyblue"></i>Datos Comunes</a></li>
+
+                    <!-- Para BAJAR LAS FOTOS
+                    <li ng-click="DescargarFotos();" ng-show="Server.MenuPermiso('OptCargarFotos')"><a><i class="fa  fa-user" style="color:deepskyblue"></i>Descargar Fotos Empleados</a></li>
+                        -->
+                    <li ng-show="Server.MenuPermiso('OptEmpleadoUsuario')"><a href="#Empleado.Usuarios"><i class="fa fa-user"></i>Usuarios/Empleados</a></li>
+                </ul>
+                <!-- Para
+                <ul class="treeview-menu">
+
+                    <li ng-click="DescargarFotos();" ng-show="Server.MenuPermiso('OptRelojes')"><a><i class="fa  fa-user" style="color:deepskyblue"></i>Descargar Fotos Empleados</a></li>
+                </ul>
+                    -->
+            </li>
+
+        </ul>
+
+
+
+        <!-- Sidebar user panel -->
+        <!-- sidebar menu: : style can be found in sidebar.less -->
+
+    

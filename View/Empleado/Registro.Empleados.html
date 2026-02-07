@@ -1,0 +1,509 @@
+﻿<section class="content" style="padding-top:20px">
+
+    <!-- ========== LIST VIEW (Active Table) ========== -->
+    <div class="row" ng-show="VerVentana===0">
+        <div class="col-md-12">
+            <div class="box box-solid box-default" style="border:none; box-shadow:none; background:transparent">
+                <!-- Header / Toolbar -->
+                <div class="box-header"
+                    style="background:transparent !important; border-bottom:none !important; padding: 0 0 20px 0 !important;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3 class="box-title" style="font-size: 24px; font-weight: 700; color: #111827;">Empleados
+                            </h3>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button class="btn btn-primary" ng-click="BtnNewRecord()">
+                                <i class="fa fa-plus" style="margin-right:8px"></i> Nuevo Empleado
+                            </button>
+                            <button class="btn btn-default" ng-click="Server.ExportExcell('#TblEmpleados','Empleados')"
+                                ng-show="Registros.length>0" style="margin-left:8px">
+                                <i class="fa fa-download"></i> Exportar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="row" style="margin-top:20px" ng-show="Registros_original.length>0">
+                        <div class="col-md-12">
+                            <div class="input-group"
+                                style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; max-width: 600px;">
+                                <span class="input-group-addon"
+                                    style="background:transparent; border:none; padding-left:16px">
+                                    <i class="fa fa-search" style="color:#9ca3af"></i>
+                                </span>
+                                <input type="text" class="form-control"
+                                    style="border:none; box-shadow:none; padding-left:0; background:transparent"
+                                    placeholder="Buscar por Nombre, Empresa o Departamento..." ng-model="TextBuscar">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-default"
+                                        style="border:none; background:transparent; color:#6b7280"
+                                        ng-click="BtnRefreshRecord('T')" title="Refrescar">
+                                        <i class="fa fa-refresh"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Table Card -->
+                <div class="box-body"
+                    style="background: white; border-radius: 12px; padding: 0; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);">
+                    <div class="table-responsive">
+                        <scrollable-table Watch="Registros" alto="Server.windowHeight-300">
+                            <table id="TblEmpleados" al-filtrar original-array="Registros_original"
+                                filtered-array="Registros" filter-input="TextBuscar" class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th style="padding-left:24px">Código</th>
+                                        <th>Nombre</th>
+                                        <th>Apellidos</th>
+                                        <th>Cédula</th>
+                                        <th>Ingreso</th>
+                                        <th>Tipo</th>
+                                        <th>Estatus</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-pagination="x in Registros | orderBy:order:reverse" ng-pagination-size="4000"
+                                        ng-click="VerEmpleado(x)" style="cursor:pointer">
+                                        <td style="padding-left:24px; font-weight:500">{{x.codigo_empleado}}
+                                        </td>
+                                        <td>{{x.nombres}}</td>
+                                        <td>{{x.apellidos}}</td>
+                                        <td style="color:#6b7280">{{x.cedula}}</td>
+                                        <td>{{x.ingreso}}</td>
+                                        <td><span class="label label-info">{{x.tipo}}</span></td>
+                                        <td>
+                                            <span class="label"
+                                                ng-class="{'label-success': x.estatus === 'Activo', 'label-danger': x.estatus !== 'Activo'}">
+                                                {{x.estatus}}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </scrollable-table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== EDIT VIEW (Modern Dashboard Style) ========== -->
+    <div class="min-h-screen bg-gray-50 flex flex-col font-sans" ng-show="VerVentana===1">
+
+        <!-- Sticky Header -->
+        <header
+            class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <button class="flex items-center text-gray-500 hover:text-blue-600 transition-colors gap-2 group"
+                    ng-click="atras()">
+                    <div class="bg-gray-100 p-2 rounded-lg group-hover:bg-blue-50 transition-colors">
+                        <i class="fa fa-arrow-left text-sm group-hover:text-blue-600"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-medium uppercase tracking-wide text-gray-400 block">Navigation</span>
+                        <span class="text-sm font-semibold text-gray-700 group-hover:text-blue-600">Volver a la
+                            lista</span>
+                    </div>
+                </button>
+                <div class="h-8 w-px bg-gray-200 mx-2"></div>
+                <div>
+                    <h1 class="text-xl font-bold text-gray-900 tracking-tight">Edición de Empleado</h1>
+                    <div class="flex items-center gap-3 mt-2">
+                        <span class="px-4 py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white shadow-md">
+                            ID: {{Record.codigo_empleado || 'Nuevo'}}
+                        </span>
+                        <span class="text-base font-medium text-gray-700" ng-if="Record.nombres">
+                            {{Record.nombres}} {{Record.apellidos}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button
+                    class="px-4 py-2.5 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:text-gray-900 focus:ring-4 focus:ring-gray-100 transition-all shadow-sm"
+                    ng-click="atras()">
+                    Cancelar
+                </button>
+                <button
+                    class="px-6 py-2.5 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 transition-all shadow-md flex items-center gap-2"
+                    ng-click="BtnUpdateRecord()">
+                    <i class="fa fa-save"></i>
+                    Salvar Cambios
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Content -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 max-w-7xl mx-auto w-full">
+
+            <form name="FrmEmpleado" novalidate class="space-y-8">
+
+                <!-- Section 1: Personal Information -->
+                <section class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-blue-100 p-2 rounded-lg text-blue-600">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Información Personal</h2>
+                        </div>
+                    </div>
+
+                    <div class="p-6 md:p-8">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Nombres -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Nombres <span
+                                        class="text-red-500">*</span></label>
+                                <input type="text" ng-model="Record.nombres" required
+                                    class="w-full h-11 px-4 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-blue-500 transition-colors"
+                                    placeholder="Ej. Juan Alberto">
+                            </div>
+
+                            <!-- Apellidos -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Apellidos <span
+                                        class="text-red-500">*</span></label>
+                                <input type="text" ng-model="Record.apellidos" required
+                                    class="w-full h-11 px-4 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-blue-500 transition-colors"
+                                    placeholder="Ej. Pérez Rodriguez">
+                            </div>
+
+                            <!-- Sexo -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Sexo <span
+                                        class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select ng-model="Record.sexo" ng-options="s for s in ['M','F']" required
+                                        class="w-full h-11 px-4 pr-10 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-blue-500 appearance-none bg-white">
+                                    </select>
+                                    <div
+                                        class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                        <i class="fa fa-chevron-down text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fecha Nacimiento -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Fecha Nacimiento <span
+                                        class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <input type="date" ng-model="Record.fecha_nacimiento"
+                                        class="w-full h-11 px-4 pl-11 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-blue-500 cursor-pointer"
+                                        placeholder="DD-MM-AAAA">
+                                    <div
+                                        class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-gray-400">
+                                        <i class="fa fa-calendar"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cédula -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Cédula <span
+                                        class="text-red-500">*</span></label>
+                                <input type="text" ng-model="Record.cedula" required
+                                    class="w-full h-11 px-4 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-blue-500 transition-colors"
+                                    placeholder="000-0000000-0">
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Teléfono</label>
+                                <div class="relative">
+                                    <input type="text" ng-model="Record.telefono"
+                                        class="w-full h-11 px-4 pl-11 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-blue-500 transition-colors"
+                                        placeholder="(809) 000-0000">
+                                    <div
+                                        class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-gray-400">
+                                        <i class="fa fa-phone"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dirección (Full Width) -->
+                            <div class="space-y-2 md:col-span-3">
+                                <label class="block text-sm font-semibold text-gray-700">Dirección Completa</label>
+                                <div class="relative">
+                                    <input type="text" ng-model="Record.direccion"
+                                        class="w-full h-11 px-4 pl-11 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-blue-500 transition-colors"
+                                        placeholder="Calle Principal #123, Sector...">
+                                    <div
+                                        class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-gray-400">
+                                        <i class="fa fa-map-marker"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Job Details -->
+                <section class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-purple-100 p-2 rounded-lg text-purple-600">
+                                <i class="fa fa-briefcase"></i>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Detalles del Puesto</h2>
+                        </div>
+                    </div>
+
+                    <div class="p-6 md:p-8">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Fecha Ingreso -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Fecha Ingreso <span
+                                        class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <input type="date" ng-model="Record.fecha_ingreso"
+                                        class="w-full h-11 px-4 pl-11 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-purple-500 focus:ring-purple-500 cursor-pointer"
+                                        placeholder="DD-MM-AAAA">
+                                    <div
+                                        class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-gray-400">
+                                        <i class="fa fa-calendar-check-o"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+
+                            <!-- Sucursal -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Sucursal <span
+                                        class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select ng-model="EmpresaSelected"
+                                        ng-options="e.descripcion for e in empresas track by e.codigo_empresa"
+                                        ng-change="Record.codigo_empresa = EmpresaSelected.codigo_empresa; Record.empresa = EmpresaSelected.descripcion"
+                                        required
+                                        class="w-full h-11 px-4 pr-10 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-purple-500 focus:ring-purple-500 appearance-none bg-white">
+                                    </select>
+                                    <div
+                                        class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                        <i class="fa fa-chevron-down text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Departamento -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Departamento <span
+                                        class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select ng-model="DepartamentoSelected"
+                                        ng-options="d.descripcion for d in departamentos track by d.codigo_departamento"
+                                        ng-change="Record.codigo_departamento = DepartamentoSelected.codigo_departamento; Record.departamento = DepartamentoSelected.descripcion"
+                                        required
+                                        class="w-full h-11 px-4 pr-10 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-purple-500 focus:ring-purple-500 appearance-none bg-white">
+                                    </select>
+                                    <div
+                                        class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                        <i class="fa fa-chevron-down text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Supervisor -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Supervisor <span
+                                        class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select ng-model="SupervisorSelected"
+                                        ng-options="s.nombre for s in supervisores track by s.codigo_empleado"
+                                        ng-change="Record.codigo_supervisor = SupervisorSelected.codigo_empleado; Record.supervisor = SupervisorSelected.nombre"
+                                        required
+                                        class="w-full h-11 px-4 pr-10 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-purple-500 focus:ring-purple-500 appearance-none bg-white">
+                                    </select>
+                                    <div
+                                        class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                        <i class="fa fa-chevron-down text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Turno -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Turno <span
+                                        class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select ng-model="TurnoSelected"
+                                        ng-options="t.descripcion for t in turnos track by t.codigo_turno"
+                                        ng-change="Record.codigo_turno = TurnoSelected.codigo_turno; Record.turno = TurnoSelected.descripcion"
+                                        required
+                                        class="w-full h-11 px-4 pr-10 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-purple-500 focus:ring-purple-500 appearance-none bg-white">
+                                    </select>
+                                    <div
+                                        class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                        <i class="fa fa-chevron-down text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ocupación -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Ocupación</label>
+                                <input type="text" ng-model="Record.ocupacion"
+                                    class="w-full h-11 px-4 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-purple-500 focus:ring-purple-500 transition-colors"
+                                    placeholder="Ej. Desarrollador">
+                            </div>
+
+                            <!-- Es Fijo -->
+                            <div class="md:col-span-3 flex items-center pt-2">
+                                <label class="flex items-center cursor-pointer group">
+                                    <div class="relative">
+                                        <input type="checkbox" ng-model="Record.esfijo" ng-true-value="1"
+                                            ng-false-value="0" class="sr-only peer">
+                                        <div
+                                            class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600">
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="ml-3 text-sm font-medium text-gray-700 group-hover:text-purple-700">Contrato
+                                        Fijo / Permanente</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Section 3: Financial Info -->
+                    <section class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden h-full">
+                        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-green-100 p-2 rounded-lg text-green-600">
+                                    <i class="fa fa-money"></i>
+                                </div>
+                                <h2 class="text-lg font-bold text-gray-900">Datos Financieros</h2>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-6">
+                            <!-- Banco -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Banco</label>
+                                <input type="text" ng-model="Record.banco"
+                                    class="w-full h-11 px-4 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-green-500 focus:ring-green-500 transition-colors">
+                            </div>
+
+                            <!-- Cuenta -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Cuenta Bancaria</label>
+                                <input type="text" ng-model="Record.cuentabancaria"
+                                    class="w-full h-11 px-4 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-green-500 focus:ring-green-500 transition-colors">
+                            </div>
+
+                            <!-- Salario -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700">Salario Base</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                        <span class="text-gray-500 sm:text-sm">$</span>
+                                    </div>
+                                    <input type="number" ng-model="Record.salariobase"
+                                        class="w-full h-11 pl-7 px-4 rounded-lg border-gray-300 text-gray-900 shadow-sm focus:border-green-500 focus:ring-green-500 transition-colors">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Configuration -->
+                    <section class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden h-full">
+                        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-orange-100 p-2 rounded-lg text-orange-600">
+                                    <i class="fa fa-cogs"></i>
+                                </div>
+                                <h2 class="text-lg font-bold text-gray-900">Configuración</h2>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-6">
+                            <!-- Debe Ponchar -->
+                            <div
+                                class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <div>
+                                    <h3 class="text-sm font-bold text-gray-900">Registro de Asistencia</h3>
+                                    <p class="text-xs text-gray-500">¿Este empleado debe ponchar entrada/salida?</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" ng-model="Record.debe_ponchar" ng-true-value="'S'"
+                                        ng-false-value="'N'" class="sr-only peer">
+                                    <div
+                                        class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-orange-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-500">
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Huella Registrada -->
+                            <div
+                                class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <div>
+                                    <h3 class="text-sm font-bold text-gray-900">Huella Biométrica</h3>
+                                    <p class="text-xs text-gray-500">Estado del registro de huella (Solo Lectura)</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <span ng-if="Record.huella_registrada === 'S'"
+                                        class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        Registrada
+                                    </span>
+                                    <span ng-if="Record.huella_registrada !== 'S'"
+                                        class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                        No Registrada
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Admin Equipos -->
+                            <div
+                                class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <div>
+                                    <h3 class="text-sm font-bold text-gray-900">Administrador de Equipos</h3>
+                                    <p class="text-xs text-gray-500">Permisos para gestionar dispositivos</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" ng-model="Record.tipo_acceso_reloj" ng-true-value="1"
+                                        ng-false-value="0" class="sr-only peer">
+                                    <div
+                                        class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-orange-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-500">
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+
+                <div class="col-md-3">
+                    <div class="input-group" style="height:30px">
+                        <label class="input-group-addon Caption">fecha</label>
+                        <input class="form-control input-group input-sm" placeholder="DD-MM-AAAA"
+                            ng-model="record.fecha_ingreso" required ng-model-options="{ updateOn: 'blur' }">
+                        <span class="input-group-addon" ng-show="(accion.estatus_accion==='P')"
+                            moment-picker="accion.fecha_efectividad">
+
+                            <i class="fa fa-calendar   btn-danger ">
+                            </i>
+                        </span>
+                    </div>
+                </div>
+                <!-- Spacer -->
+                <div class="h-10"></div>
+            </form>
+        </main>
+    </div>
+</section>

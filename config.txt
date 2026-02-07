@@ -1,0 +1,14 @@
+window.appConfig = {
+  apiRoot: '/Server/api/',
+  apiAdms: 'http://192.168.199.1:8081/',
+  PasswordPattern:{
+    Mayuscula:'N',
+    Minuscula:'N',
+    Digitos:'N',
+    CaracterEspecial:'N',
+    Caracteres:1,
+   },
+  Nivel_Seguridad:0,
+  debug: 0,
+  ColorSet:'Millenium'
+};
